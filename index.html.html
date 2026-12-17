@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piwii - Học liệu &amp; Kiểm tra Tiếng Anh</title>
+  <!-- Favicon dấu chân mèo màu hồng pastel -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe5ec'/%3E%3Ccircle cx='19' cy='24' r='6.5' fill='%23ff8fab'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23ff8fab'/%3E%3Ccircle cx='45' cy='24' r='6.5' fill='%23ff8fab'/%3E%3Cpath d='M32 30c-9 0-15 6.5-15 13 0 5 4 8.5 8.5 8.5 3 0 4.8-1.5 6.5-1.5s3.5 1.5 6.5 1.5c4.5 0 8.5-3.5 8.5-8.5 0-6.5-6-13-15-13z' fill='%23ff8fab'/%3E%3C/svg%3E" />
+  <style>
+    /* =================================================================
+       1. THEME VARIABLES (6 PASTELS + LIGHT/DARK MODE)
+       ================================================================= */
+    :root {
+      --bg: #fff5f7;
+      --surface: #ffffff;
+      --surface-soft: #ffe8ee;
+      --text: #3a2e39;
+      --muted: #7a6878;
+      --primary: #ff8fab;
+      --primary-dark: #fb6f92;
+      --border: #f5d0d9;
+      --danger: #e63946;
+      --danger-soft: #fde8ea;
+      --success: #2a9d8f;
+      --success-soft: #e6f6f4;
+      --warn: #e9c46a;
+      --warn-soft: #fff6db;
+      --shadow: 0 10px 30px rgba(58, 46, 57, 0.08);
+      --shadow-sm: 0 4px 12px rgba(58, 46, 57, 0.05);
+    }
+
+    body[data-theme="mint"] {
+      --bg: #f0faf6; --surface: #ffffff; --surface-soft: #dcf5eb;
+      --primary: #52b788; --primary-dark: #40916c; --border: #c3ebd9;
+    }
+    body[data-theme="lavender"] {
+      --bg: #f5f3ff; --surface: #ffffff; --surface-soft: #eae6ff;
+      --primary: #9b87f5; --primary-dark: #7c65e0; --border: #d9d2fc;
+    }
+    body[data-theme="sky"] {
+      --bg: #f0f7ff; --surface: #ffffff; --surface-soft: #dcecff;
+      --primary: #5fa8d3; --primary-dark: #438db8; --border: #c5e0f7;
+    }
+    body[data-theme="butter"] {
+      --bg: #fffbeb; --surface: #ffffff; --surface-soft: #fef3c7;
+      --primary: #e0a800; --primary-dark: #c29000; --border: #f7e29c;
+    }
+    body[data-theme="coral"] {
+      --bg: #fff4f0; --surface: #ffffff; --surface-soft: #ffe2d6;
+      --primary: #f28482; --primary-dark: #de6a68; --border: #f7cfc2;
+    }
+
+    body.dark {
+      --bg: #18161f;
+      --surface: #23202d;
+      --surface-soft: #2f2a3d;
+      --text: #f3eff7;
+      --muted: #b3a8c2;
+      --border: #3a344a;
+      --danger-soft: rgba(230, 57, 70, 0.2);
+      --success-soft: rgba(42, 157, 143, 0.2);
+      --warn-soft: rgba(233, 196, 106, 0.2);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* =================================================================
+       2. RESET & BASE STYLES
+       ================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =================================================================
+       3. FLOATING THEME PICKER POPOVER (HIDDEN BY DEFAULT)
+       ================================================================= */
+    .theme-widget {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 900;
+    }
+
+    .theme-toggle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--primary);
+    }
+
+    .theme-popover {
+      position: absolute;
+      top: 54px;
+      right: 0;
+      width: 224px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      justify-content: space-between;
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.12);
+    }
+
+    .mode-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* =================================================================
+       4. CUTE PINK CAT PAW BADGE
+       ================================================================= */
+    .paw-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: #ffe5ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 6px 18px rgba(255, 143, 171, 0.28);
+      border: 1.5px solid #ffd1de;
+    }
+
+    .paw-badge.sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      margin: 0;
+    }
+
+    /* =================================================================
+       5. LOGIN VIEW
+       ================================================================= */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .login-card h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 0 3px var(--surface-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+
+    /* =================================================================
+       6. APP LAYOUT & TABS
+       ================================================================= */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      padding-right: 72px; /* chừa khoảng cho nút 🎨 góc phải */
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    /* =================================================================
+       7. QUIZ INTERFACE
+       ================================================================= */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .flag-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .flag-btn.flagged {
+      background: #ffe08a;
+      color: #5c4300;
+      border-color: #e9c46a;
+      font-weight: 700;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .opt.selected {
+      background: var(--surface-soft);
+      border-color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .opt:disabled {
+      cursor: default;
+    }
+
+    .explain {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =================================================================
+       8. SUBMIT CONFIRM MODAL (STRICTLY HIDDEN BY DEFAULT)
+       ================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body data-theme="pink">
+
+  <!-- FLOATING THEME PICKER (HIDDEN BY DEFAULT) -->
+  <div class="theme-widget" id="themeWidget">
+    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Chọn giao diện" aria-label="Chọn giao diện">🎨</button>
+    <div class="theme-popover hidden" id="themePopover" style="display:none;">
+      <div class="theme-label">Màu Pastel</div>
+      <div class="swatches">
+        <button type="button" class="swatch active" data-t="pink" style="background:#ff8fab" title="Hồng"></button>
+        <button type="button" class="swatch" data-t="mint" style="background:#52b788" title="Xanh mint"></button>
+        <button type="button" class="swatch" data-t="lavender" style="background:#9b87f5" title="Oải hương"></button>
+        <button type="button" class="swatch" data-t="sky" style="background:#5fa8d3" title="Xanh da trời"></button>
+        <button type="button" class="swatch" data-t="butter" style="background:#e0a800" title="Vàng bơ"></button>
+        <button type="button" class="swatch" data-t="coral" style="background:#f28482" title="San hô"></button>
+      </div>
+      <button type="button" class="mode-btn" id="modeToggleBtn">🌙 Chế độ tối</button>
+    </div>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <div class="paw-badge">
+        <svg viewBox="0 0 64 64" width="40" height="40" fill="#ff8fab" aria-hidden="true">
+          <circle cx="18" cy="24" r="6.5" />
+          <circle cx="32" cy="18" r="7" />
+          <circle cx="46" cy="24" r="6.5" />
+          <path d="M32 30c-9 0-15 6.5-15 13 0 5 4 8.5 8.5 8.5 3 0 4.8-1.5 6.5-1.5s3.5 1.5 6.5 1.5c4.5 0 8.5-3.5 8.5-8.5 0-6.5-6-13-15-13z" />
+        </svg>
+      </div>
+      <h1>Piwii</h1>
+      <p class="subtitle">Hệ thống học, làm BTVN &amp; kiểm tra Tiếng Anh</p>
+
+      <div class="field">
+        <label for="username">Tên đăng nhập</label>
+        <input id="username" type="text" placeholder="Ví dụ: lan, minh, anhkhoa..." autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="password">Mật khẩu (do giáo viên cấp)</label>
+        <input id="password" type="password" placeholder="Nhập mật khẩu..." autocomplete="current-password" />
+      </div>
+      <div class="error-msg" id="loginError"></div>
+      <button type="button" class="btn btn-primary btn-full" id="loginBtn">Đăng nhập vào Piwii →</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW (HIDDEN UNTIL LOGGED IN) -->
+  <div class="container hidden" id="appView" style="display:none;">
+    <header class="header">
+      <div class="brand">
+        <div class="paw-badge sm">
+          <svg viewBox="0 0 64 64" width="24" height="24" fill="#ff8fab" aria-hidden="true">
+            <circle cx="18" cy="24" r="6.5" />
+            <circle cx="32" cy="18" r="7" />
+            <circle cx="46" cy="24" r="6.5" />
+            <path d="M32 30c-9 0-15 6.5-15 13 0 5 4 8.5 8.5 8.5 3 0 4.8-1.5 6.5-1.5s3.5 1.5 6.5 1.5c4.5 0 8.5-3.5 8.5-8.5 0-6.5-6-13-15-13z" />
+          </svg>
+        </div>
+        <span>Piwii</span>
+      </div>
+      <div class="user-area">
+        <span id="userLabel"></span>
+        <button type="button" class="btn btn-soft" id="logoutBtn" style="padding:7px 12px;font-size:13px;">Đăng xuất</button>
+      </div>
+    </header>
+
+    <div class="tabs" id="mainTabs">
+      <button type="button" class="tab-btn active" data-tab="hw">📚 BTVN</button>
+      <button type="button" class="tab-btn" data-tab="test">📝 Bài kiểm tra</button>
+      <button type="button" class="tab-btn" data-tab="review">🔍 Review câu sai (<span id="wrongCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="retry">🔁 Làm lại câu sai</button>
+    </div>
+
+    <div id="contentArea"></div>
+  </div>
+
+  <!-- SUBMIT CONFIRM MODAL (HIDDEN BY DEFAULT) -->
+  <div class="modal-backdrop hidden" id="submitModal" style="display:none;">
+    <div class="modal-box">
+      <h3 style="margin-bottom:8px;">Xác nhận nộp bài?</h3>
+      <p style="color:var(--muted);font-size:14px;">Bạn chắc chắn muốn nộp bài và xem điểm ngay chứ?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" id="cancelSubmitBtn">Hủy</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =================================================================
+    // 1. DANH SÁCH TÀI KHOẢN (THÊM / SỬA TẠI ĐÂY)
+    // =================================================================
+    const ACCOUNTS = {
+      lan:     { pass: "123",       name: "Lan" },
+      minh:    { pass: "456",       name: "Minh" },
+      anhkhoa: { pass: "8888khoa",  name: "Anh Khoa" },
+      admin:   { pass: "piwii2026", name: "Giáo viên" }
+    };
+
+    // =================================================================
+    // 2. BÀI TẬP VỀ NHÀ (THÊM BÀI MỚI TẠI ĐÂY)
+    // =================================================================
+    const HOMEWORK_LIST = [
+      {
+        id: "hw1",
+        title: "BTVN 1: Thì & Câu bị động (Lớp 8)",
+        duration: "15 phút",
+        questions: [
+          {
+            id: "h1q1",
+            q: "By the time the rescue team arrived, the climbers ___ in the cave for 48 hours.",
+            opts: ["stayed", "have stayed", "had been staying", "were staying"],
+            ans: 2,
+            exp: "Quá khứ hoàn thành tiếp diễn nhấn mạnh quá trình kéo dài liên tục ('for 48 hours') trước một mốc quá khứ ('arrived')."
+          },
+          {
+            id: "h1q2",
+            q: "The old house needs ___ before the rainy season starts.",
+            opts: ["to renovate", "renovating", "renovated", "being renovated"],
+            ans: 1,
+            exp: "Cấu trúc bị động với need: S (vật) + need + V-ing (= need to be V3)."
+          },
+          {
+            id: "h1q3",
+            q: "She was made ___ for over two hours outside the office.",
+            opts: ["wait", "waiting", "to wait", "waited"],
+            ans: 2,
+            exp: "Chủ động là 'make sb do sth', nhưng khi chuyển sang bị động phải thêm 'to': be made + to V."
+          }
+        ]
+      }
+    ];
+
+    // =================================================================
+    // 3. BÀI KIỂM TRA (THÊM ĐỀ MỚI TẠI ĐÂY)
+    // =================================================================
+    const TEST_LIST = [
+      {
+        id: "t1",
+        title: "Test 1: Tổng hợp nâng cao Lớp 8",
+        duration: "20 phút",
+        questions: [
+          {
+            id: "t1q1",
+            q: "Chọn từ có phần đuôi -ed phát âm khác: naked / crooked / baked / wretched",
+            opts: ["naked", "crooked", "baked", "wretched"],
+            ans: 2,
+            exp: "'baked' có đuôi -ed phát âm là /t/. Ba tính từ còn lại (naked, crooked, wretched) phát âm là /ɪd/."
+          },
+          {
+            id: "t1q2",
+            q: "___ hard he tried, he couldn't solve the final math problem.",
+            opts: ["Despite", "No matter", "However", "Although"],
+            ans: 2,
+            exp: "Cấu trúc nhượng bộ: However + adj/adv + S + V (dù cố gắng thế nào đi nữa)."
+          },
+          {
+            id: "t1q3",
+            q: "If I had listened to your advice yesterday, I ___ in this mess right now.",
+            opts: ["wouldn't be", "wouldn't have been", "won't be", "hadn't been"],
+            ans: 0,
+            exp: "Câu điều kiện hỗn hợp loại 3–2: giả thiết quá khứ ('yesterday') dẫn đến kết quả ở hiện tại ('right now')."
+          },
+          {
+            id: "t1q4",
+            q: "They had to ___ the outdoor concert because of the sudden thunderstorm.",
+            opts: ["call off", "put off", "turn off", "take off"],
+            ans: 0,
+            exp: "'call off' = hủy bỏ hoàn toàn. (Khác với 'put off' = trì hoãn sang lúc khác)."
+          },
+          {
+            id: "t1q5",
+            q: "It's high time the government ___ stricter measures to curb plastic waste.",
+            opts: ["takes", "took", "has taken", "will take"],
+            ans: 1,
+            exp: "Cấu trúc: It's high time + S + V2/ed (đã đến lúc ai đó phải làm gì)."
+          }
+        ]
+      }
+    ];
+
+    // =================================================================
+    // 4. STATE & STORAGE HELPERS
+    // =================================================================
+    let currentUser = null;
+    let currentTab = "hw";
+    let activeQuiz = null;
+    let userAnswers = {};
+    let flagged = {};
+
+    const $ = (id) => document.getElementById(id);
+    const wrongKey = () => `piwii_wrong_${currentUser}`;
+
+    function getWrong() {
+      try {
+        return JSON.parse(localStorage.getItem(wrongKey()) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveWrong(arr) {
+      localStorage.setItem(wrongKey(), JSON.stringify(arr));
+      $("wrongCount").textContent = arr.length;
+    }
+
+    // =================================================================
+    // 5. THEME POPOVER LOGIC
+    // =================================================================
+    const popover = $("themePopover");
+    $("themeToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = popover.style.display === "block";
+      popover.style.display = isOpen ? "none" : "block";
+      popover.classList.toggle("hidden", isOpen);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!$("themeWidget").contains(e.target)) {
+        popover.style.display = "none";
+        popover.classList.add("hidden");
+      }
+    });
+
+    document.querySelectorAll(".swatch").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.dataset.theme = btn.dataset.t;
+        document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    $("modeToggleBtn").addEventListener("click", () => {
+      const dark = document.body.classList.toggle("dark");
+      $("modeToggleBtn").textContent = dark ? "☀️ Chế độ sáng" : "🌙 Chế độ tối";
+    });
+
+    // =================================================================
+    // 6. LOGIN / LOGOUT (SUPPORT ENTER KEY)
+    // =================================================================
+    function attemptLogin() {
+      const u = $("username").value.trim().toLowerCase();
+      const p = $("password").value;
+      if (!ACCOUNTS[u] || ACCOUNTS[u].pass !== p) {
+        $("loginError").textContent = "Sai tên đăng nhập hoặc mật khẩu!";
+        return;
+      }
+      currentUser = u;
+      $("loginError").textContent = "";
+      $("loginView").style.display = "none";
+      $("loginView").classList.add("hidden");
+      $("appView").style.display = "block";
+      $("appView").classList.remove("hidden");
+      $("userLabel").textContent = "Chào, " + ACCOUNTS[u].name;
+      $("wrongCount").textContent = getWrong().length;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "hw"));
+      renderTab("hw");
+    }
+
+    $("loginBtn").addEventListener("click", attemptLogin);
+    $("username").addEventListener("keydown", (e) => { if (e.key === "Enter") attemptLogin(); });
+    $("password").addEventListener("keydown", (e) => { if (e.key === "Enter") attemptLogin(); });
+
+    $("logoutBtn").addEventListener("click", () => {
+      currentUser = null;
+      activeQuiz = null;
+      $("password").value = "";
+      $("loginError").textContent = "";
+      $("appView").style.display = "none";
+      $("appView").classList.add("hidden");
+      $("loginView").style.display = "flex";
+      $("loginView").classList.remove("hidden");
+    });
+
+    // =================================================================
+    // 7. TABS & RENDERING
+    // =================================================================
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTab(btn.dataset.tab);
+      });
+    });
+
+    window.renderTab = function (tab) {
+      currentTab = tab;
+      activeQuiz = null;
+      const area = $("contentArea");
+
+      if (tab === "hw" || tab === "test") {
+        const list = tab === "hw" ? HOMEWORK_LIST : TEST_LIST;
+        area.innerHTML = `<div class="grid">${list.map((item) => `
+          <div class="card">
+            <div>
+              <span class="badge">${item.duration} • ${item.questions.length} câu</span>
+              <h3 style="margin-top:10px;">${item.title}</h3>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startQuiz('${tab}','${item.id}')">Bắt đầu làm →</button>
+          </div>
+        `).join("")}</div>`;
+      } else if (tab === "review") {
+        const wrongs = getWrong();
+        if (!wrongs.length) {
+          area.innerHTML = `<div class="card"><p style="color:var(--muted);">Tuyệt vời! Bạn chưa có câu sai nào cần review.</p></div>`;
+          return;
+        }
+        area.innerHTML = wrongs.map((w, i) => `
+          <div class="q-card">
+            <div class="q-text">${i + 1}. ${w.q}</div>
+            <div class="explain">
+              <strong>Đáp án đúng:</strong> ${String.fromCharCode(65 + w.ans)}. ${w.opts[w.ans]}<br/>
+              <strong>Giải thích:</strong> ${w.exp}
+            </div>
+          </div>
+        `).join("");
+      } else if (tab === "retry") {
+        const wrongs = getWrong();
+        if (!wrongs.length) {
+          area.innerHTML = `<div class="card"><p style="color:var(--muted);">Không có câu sai nào để làm lại!</p></div>`;
+          return;
+        }
+        startCustomQuiz({ id: "retry", title: "Luyện lại các câu đã sai", questions: wrongs });
+      }
+    };
+
+    window.startQuiz = function (tab, id) {
+      const list = tab === "hw" ? HOMEWORK_LIST : TEST_LIST;
+      const found = list.find((x) => x.id === id);
+      if (found) startCustomQuiz(found);
+    };
+
+    function startCustomQuiz(quiz) {
+      activeQuiz = quiz;
+      userAnswers = {};
+      flagged = {};
+      renderQuiz(false);
+    }
+
+    function renderQuiz(submitted) {
+      const area = $("contentArea");
+      let scoreHtml = "";
+      if (submitted) {
+        const total = activeQuiz.questions.length;
+        const correct = activeQuiz.questions.filter((q) => userAnswers[q.id] === q.ans).length;
+        scoreHtml = `
+          <div class="score-banner">
+            <div>
+              <div style="font-size:13px;opacity:0.9;">Kết quả bài làm</div>
+              <strong style="font-size:22px;">Đúng ${correct} / ${total} câu</strong>
+            </div>
+            <strong style="font-size:28px;">${((correct / total) * 10).toFixed(1)} điểm</strong>
+          </div>
+        `;
+      }
+
+      let html = `
+        <div class="quiz-topbar">
+          <strong>${activeQuiz.title}</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" onclick="renderTab('${currentTab}')">← Quay lại</button>
+            ${!submitted ? `<button type="button" class="btn btn-primary" onclick="openSubmit()">Nộp bài</button>` : ""}
+          </div>
+        </div>
+        ${scoreHtml}
+      `;
+
+      activeQuiz.questions.forEach((q, idx) => {
+        const chosen = userAnswers[q.id];
+        html += `
+          <div class="q-card">
+            <div class="q-head">
+              <div class="q-text">Câu ${idx + 1}: ${q.q}</div>
+              <button type="button" class="flag-btn ${flagged[q.id] ? "flagged" : ""}" onclick="toggleFlag('${q.id}')">
+                ${flagged[q.id] ? "🚩 Đã đánh dấu" : "⚐ Đánh dấu"}
+              </button>
+            </div>
+            <div class="options">
+              ${q.opts.map((o, oi) => {
+                let cls = "opt";
+                if (!submitted && chosen === oi) cls += " selected";
+                if (submitted) {
+                  if (oi === q.ans) cls += " correct";
+                  else if (chosen === oi) cls += " wrong";
+                }
+                return `<button type="button" class="${cls}" ${submitted ? "disabled" : ""} onclick="pick('${q.id}',${oi})">${String.fromCharCode(65 + oi)}. ${o}</button>`;
+              }).join("")}
+            </div>
+            ${submitted ? `<div class="explain"><strong>Giải thích:</strong> ${q.exp}</div>` : ""}
+          </div>
+        `;
+      });
+
+      area.innerHTML = html;
+    }
+
+    window.pick = function (qid, oi) {
+      userAnswers[qid] = oi;
+      renderQuiz(false);
+    };
+
+    window.toggleFlag = function (qid) {
+      flagged[qid] = !flagged[qid];
+      renderQuiz(false);
+    };
+
+    // =================================================================
+    // 8. SUBMIT MODAL
+    // =================================================================
+    window.openSubmit = function () {
+      $("submitModal").style.display = "flex";
+      $("submitModal").classList.remove("hidden");
+    };
+
+    $("cancelSubmitBtn").addEventListener("click", () => {
+      $("submitModal").style.display = "none";
+      $("submitModal").classList.add("hidden");
+    });
+
+    $("confirmSubmitBtn").addEventListener("click", () => {
+      $("submitModal").style.display = "none";
+      $("submitModal").classList.add("hidden");
+
+      let wrongs = getWrong();
+      if (activeQuiz.id === "retry") {
+        // Chỉ giữ lại các câu vẫn làm sai trong chế độ luyện lại
+        wrongs = activeQuiz.questions.filter((q) => userAnswers[q.id] !== q.ans);
+      } else {
+        activeQuiz.questions.forEach((q) => {
+          if (userAnswers[q.id] !== q.ans && !wrongs.some((w) => w.id === q.id)) {
+            wrongs.push(q);
+          }
+        });
+      }
+      saveWrong(wrongs);
+      renderQuiz(true);
+    });
+  </script>
+</body>
+</html>
