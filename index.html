@@ -520,31 +520,57 @@
       startCustomQuiz(list.find(x => x.id === id));
     };
 
+    let viewingTheory = false;
+
     function startCustomQuiz(quiz) {
       activeQuiz = quiz;
       userAnswers = {};
       flagged = {};
       quizSubmitted = false;
-      quizStartTime = Date.now();
       tabLeaveCount = 0;
       tabLeaveTimes = [];
-      renderQuiz(false);
+      // Nếu bài có lý thuyết -> mở màn hình Lý thuyết trước, chưa tính giờ làm bài
+      if (quiz.theory) {
+        viewingTheory = true;
+        renderTheoryScreen();
+      } else {
+        viewingTheory = false;
+        quizStartTime = Date.now();
+        renderQuiz(false);
+      }
     }
+
+    function renderTheoryScreen() {
+      $("contentArea").innerHTML = `
+        <div class="quiz-topbar">
+          <strong>${activeQuiz.title}</strong>
+          <button class="btn btn-soft" onclick="renderTab('${currentTab}')">← Quay lại</button>
+        </div>
+        <div class="q-card" style="border-left:4px solid var(--primary);line-height:1.7;">
+          <h3 style="margin-bottom:12px;">📖 Phần 1: Lý thuyết</h3>
+          <div style="font-size:15px;white-space:pre-line;margin-bottom:20px;">${activeQuiz.theory}</div>
+          <div style="text-align:center;">
+            <button class="btn btn-primary" style="padding:12px 24px;font-size:15px;" onclick="beginExercisesFromTheory()">
+              ✅ Đã đọc xong — Bắt đầu làm bài tập →
+            </button>
+          </div>
+        </div>`;
+    }
+
+    window.beginExercisesFromTheory = () => {
+      viewingTheory = false;
+      quizStartTime = Date.now(); // Bắt đầu tính giờ từ lúc bấm làm bài tập
+      renderQuiz(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
     function renderQuiz(submitted) {
       const area = $("contentArea");
-      const theoryHtml = activeQuiz.theory
-        ? `<div class="q-card" style="border-left:4px solid var(--primary);background:var(--surface-soft);">
-             <h3 style="margin-bottom:8px;font-size:16px;">📖 Phần 1: Lý thuyết</h3>
-             <div style="font-size:14px;line-height:1.65;white-space:pre-line;">${activeQuiz.theory}</div>
-           </div>
-           <h3 style="margin:18px 0 10px;font-size:16px;">✏️ Phần 2: Bài tập</h3>`
-        : "";
-
       let html = `
         <div class="quiz-topbar">
           <strong>${activeQuiz.title}</strong>
           <div style="display:flex;gap:8px;align-items:center;">
+            ${activeQuiz.theory && !submitted ? `<button class="btn btn-soft" onclick="renderTheoryScreen()">📖 Xem lại lý thuyết</button>` : ""}
             ${!submitted && tabLeaveCount > 0 ? `<span class="badge badge-danger">Thoát tab: ${tabLeaveCount}</span>` : ""}
             <button class="btn btn-soft" onclick="renderTab('${currentTab}')">← Quay lại</button>
             ${!submitted ? `<button class="btn btn-primary" onclick="openSubmit()">Nộp bài</button>` : ""}
@@ -552,8 +578,7 @@
         </div>
         <div id="cheatBanner" class="cheat-banner ${tabLeaveCount > 0 ? "" : "hidden"}">
           ${tabLeaveCount > 0 ? `⚠️ Cảnh báo: Bạn đã thoát tab ${tabLeaveCount} lần. Giáo viên sẽ thấy thông tin này khi bạn nộp bài!` : ""}
-        </div>
-        ${theoryHtml}`;
+        </div>`;
 
       activeQuiz.questions.forEach((q, idx) => {
         const chosen = userAnswers[q.id];
