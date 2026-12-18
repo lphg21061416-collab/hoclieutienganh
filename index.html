@@ -7,160 +7,76 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe5ec'/%3E%3Ccircle cx='20' cy='25' r='6.5' fill='%23ff8fab'/%3E%3Ccircle cx='32' cy='19' r='7' fill='%23ff8fab'/%3E%3Ccircle cx='44' cy='25' r='6.5' fill='%23ff8fab'/%3E%3Cpath d='M32 30c-9 0-15 6.5-15 13 0 5 4 8.5 8.5 8.5 3 0 4.8-1.5 6.5-1.5s3.5 1.5 6.5 1.5c4.5 0 8.5-3.5 8.5-8.5 0-6.5-6-13-15-13z' fill='%23ff8fab'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #fff5f7;
-      --surface: #ffffff;
-      --surface-soft: #ffe8ee;
-      --text: #3a2e39;
-      --muted: #7a6878;
-      --primary: #ff8fab;
-      --primary-dark: #fb6f92;
-      --border: #f5d0d9;
-      --danger: #e63946;
-      --danger-soft: #fde8ea;
-      --success: #2a9d8f;
-      --success-soft: #e6f6f4;
-      --warn: #e9c46a;
+      --bg: #fff5f7; --surface: #ffffff; --surface-soft: #ffe8ee;
+      --text: #3a2e39; --muted: #7a6878; --primary: #ff8fab;
+      --primary-dark: #fb6f92; --border: #f5d0d9; --danger: #e63946;
+      --danger-soft: #fde8ea; --success: #2a9d8f; --success-soft: #e6f6f4;
       --shadow: 0 10px 30px rgba(58, 46, 57, 0.08);
     }
-
     body[data-theme="mint"] { --bg:#f0faf6; --surface:#fff; --surface-soft:#dcf5eb; --primary:#52b788; --primary-dark:#40916c; --border:#c3ebd9; }
     body[data-theme="lavender"] { --bg:#f5f3ff; --surface:#fff; --surface-soft:#eae6ff; --primary:#9b87f5; --primary-dark:#7c65e0; --border:#d9d2fc; }
     body[data-theme="sky"] { --bg:#f0f7ff; --surface:#fff; --surface-soft:#dcecff; --primary:#5fa8d3; --primary-dark:#438db8; --border:#c5e0f7; }
     body[data-theme="butter"] { --bg:#fffbeb; --surface:#fff; --surface-soft:#fef3c7; --primary:#e0a800; --primary-dark:#c29000; --border:#f7e29c; }
     body[data-theme="coral"] { --bg:#fff4f0; --surface:#fff; --surface-soft:#ffe2d6; --primary:#f28482; --primary-dark:#de6a68; --border:#f7cfc2; }
-
     body.dark {
       --bg: #18161f; --surface: #23202d; --surface-soft: #2f2a3d;
       --text: #f3eff7; --muted: #b3a8c2; --border: #3a344a;
       --danger-soft: rgba(230,57,70,0.18); --success-soft: rgba(42,157,143,0.18);
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; transition: background 0.25s, color 0.25s; }
     .hidden { display: none !important; }
-
-    /* Theme Picker Popover */
     .theme-widget { position: fixed; top: 16px; right: 16px; z-index: 900; }
-    .theme-toggle-btn {
-      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface); box-shadow: var(--shadow); cursor: pointer;
-      font-size: 20px; display: flex; align-items: center; justify-content: center;
-    }
-    .theme-popover {
-      position: absolute; top: 54px; right: 0; width: 220px; padding: 14px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      box-shadow: var(--shadow);
-    }
+    .theme-toggle-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    .theme-popover { position: absolute; top: 54px; right: 0; width: 220px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
     .theme-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
     .swatches { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .swatch.active { border-color: var(--text); transform: scale(1.1); }
-    .mode-btn {
-      width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--text); font-weight: 600; cursor: pointer;
-    }
-
-    /* Paw Logo */
-    .paw-badge {
-      width: 68px; height: 68px; border-radius: 22px; background: #ffe5ec;
-      display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
-      box-shadow: 0 6px 18px rgba(255, 143, 171, 0.25);
-    }
+    .mode-btn { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-weight: 600; cursor: pointer; }
+    .paw-badge { width: 68px; height: 68px; border-radius: 22px; background: #ffe5ec; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 6px 18px rgba(255, 143, 171, 0.25); }
     .paw-badge.sm { width: 40px; height: 40px; border-radius: 12px; margin: 0; }
-
-    /* Login */
     .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .login-card {
-      width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px; padding: 32px 28px; box-shadow: var(--shadow); text-align: center;
-    }
+    .login-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px 28px; box-shadow: var(--shadow); text-align: center; }
     .login-card h1 { font-size: 28px; margin-bottom: 4px; }
     .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
     .field { text-align: left; margin-bottom: 14px; }
     .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    .field input {
-      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 14px; outline: none;
-    }
+    .field input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; outline: none; }
     .field input:focus { border-color: var(--primary); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 16px; border-radius: 12px; border: none; font-weight: 600;
-      font-size: 14px; cursor: pointer; transition: 0.2s;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: var(--danger); color: #fff; }
     .btn-full { width: 100%; margin-top: 6px; }
     .error-msg { color: var(--danger); font-size: 13px; margin-bottom: 10px; min-height: 18px; }
-
-    /* App Layout */
     .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px 60px; }
-    .header {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 14px 18px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; margin-bottom: 20px; box-shadow: var(--shadow); padding-right: 68px;
-    }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; margin-bottom: 20px; box-shadow: var(--shadow); padding-right: 68px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
     .user-area { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-    .role-pill {
-      padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: var(--surface-soft); color: var(--primary-dark);
-    }
+    .role-pill { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--surface-soft); color: var(--primary-dark); }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .tab-btn {
-      padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
-    }
+    .tab-btn { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
-    }
-    .badge {
-      display: inline-block; align-self: flex-start; padding: 4px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; background: var(--surface-soft); color: var(--primary-dark);
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+    .badge { display: inline-block; align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--surface-soft); color: var(--primary-dark); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
     .badge-success { background: var(--success-soft); color: var(--success); }
-
-    /* Quiz */
-    .quiz-topbar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      padding: 14px 18px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; margin-bottom: 16px; position: sticky; top: 10px; z-index: 50;
-      box-shadow: var(--shadow);
-    }
-    .cheat-banner {
-      padding: 10px 14px; border-radius: 12px; background: var(--danger-soft); color: var(--danger);
-      font-size: 13px; font-weight: 600; margin-bottom: 14px; border: 1px solid rgba(230,57,70,0.3);
-    }
-    .q-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow);
-    }
+    .quiz-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 16px; position: sticky; top: 10px; z-index: 50; box-shadow: var(--shadow); }
+    .cheat-banner { padding: 10px 14px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); font-size: 13px; font-weight: 600; margin-bottom: 14px; border: 1px solid rgba(230,57,70,0.3); }
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
     .q-text { font-weight: 600; line-height: 1.5; }
-    .flag-btn {
-      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--text); font-size: 12px; cursor: pointer; white-space: nowrap;
-    }
+    .flag-btn { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-size: 12px; cursor: pointer; white-space: nowrap; }
     .flag-btn.flagged { background: #ffe08a; color: #5c4300; border-color: #e9c46a; font-weight: 700; }
     .options { display: grid; gap: 8px; }
-    .opt {
-      padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); text-align: left; cursor: pointer; font-size: 14px;
-    }
+    .opt { padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); text-align: left; cursor: pointer; font-size: 14px; }
     .opt.selected { background: var(--surface-soft); border-color: var(--primary-dark); font-weight: 600; }
     .opt.correct { background: var(--success-soft); border-color: var(--success); }
     .opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
     .explain { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-soft); font-size: 13px; line-height: 1.5; }
-
-    /* Teacher Dashboard Table */
     .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); }
     table { width: 100%; border-collapse: collapse; min-width: 680px; }
     th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
@@ -170,23 +86,13 @@
     .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
     .stat-num { font-size: 26px; font-weight: 800; color: var(--primary-dark); }
     .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
-      display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
-    }
-    .modal-box {
-      width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+    .modal-box { width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
     .modal-actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
   </style>
 </head>
 <body data-theme="pink">
 
-  <!-- Hidden Theme Picker -->
   <div class="theme-widget" id="themeWidget">
     <button class="theme-toggle-btn" id="themeToggleBtn" title="Chọn giao diện">🎨</button>
     <div class="theme-popover hidden" id="themePopover" style="display:none;">
@@ -199,11 +105,10 @@
         <button class="swatch" data-t="butter" style="background:#e0a800" title="Vàng bơ"></button>
         <button class="swatch" data-t="coral" style="background:#f28482" title="San hô"></button>
       </div>
-      <button class="mode-btn" id="modeToggleBtn">🌙 Chế độ tối</button>
+      <button class="mode-btn" id="modeToggleBtn">Chế độ tối</button>
     </div>
   </div>
 
-  <!-- LOGIN VIEW -->
   <div class="login-wrap" id="loginView">
     <div class="login-card">
       <div class="paw-badge">
@@ -227,7 +132,6 @@
     </div>
   </div>
 
-  <!-- APP VIEW -->
   <div class="container hidden" id="appView" style="display:none;">
     <header class="header">
       <div class="brand">
@@ -245,12 +149,10 @@
         <button class="btn btn-soft" id="logoutBtn" style="padding:7px 12px;font-size:13px;">Đăng xuất</button>
       </div>
     </header>
-
     <div class="tabs" id="mainTabs"></div>
     <div id="contentArea"></div>
   </div>
 
-  <!-- SUBMIT CONFIRM MODAL -->
   <div class="modal-backdrop hidden" id="submitModal" style="display:none;">
     <div class="modal-box" style="text-align:center;">
       <h3 style="margin-bottom:8px;">Xác nhận nộp bài?</h3>
@@ -262,7 +164,6 @@
     </div>
   </div>
 
-  <!-- DETAIL MODAL (FOR TEACHER) -->
   <div class="modal-backdrop hidden" id="detailModal" style="display:none;">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -274,14 +175,9 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 0. DÁN LINK GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY
-    // =========================================================================
+    // DÁN LINK WEB APP APPS SCRIPT CỦA BẠN VÀO ĐÂY
     const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbx8NJ1PW9Ruha9kj8bMbvTF-myd7T6SewgUpyW-TKwYBrhj5PUvac7cBEIVgxXOHakUdw/exec";
 
-    // =========================================================================
-    // 1. DANH SÁCH TÀI KHOẢN (thêm/sửa học sinh tại đây)
-    // =========================================================================
     const ACCOUNTS = {
       lan: { pass: "123", name: "Lan", role: "student" },
       minh: { pass: "456", name: "Minh", role: "student" },
@@ -289,9 +185,6 @@
       admin: { pass: "piwii2026", name: "Giáo viên", role: "teacher" }
     };
 
-    // =========================================================================
-    // 2. BTVN (thêm bài tập về nhà mới tại đây)
-    // =========================================================================
     const HOMEWORK_LIST = [
       {
         id: "hw1", title: "BTVN 1: Thì & Câu bị động (Lớp 8)", duration: "15 phút",
@@ -303,24 +196,28 @@
       }
     ];
 
-    // =========================================================================
-    // 3. BÀI KIỂM TRA (thêm đề kiểm tra mới tại đây)
-    // =========================================================================
     const TEST_LIST = [
+      {
+        id: "t1", title: "Test 1: Tổng hợp nâng cao demo", duration: "10 phút",
+        questions: [
+          { id: "t1q1", q: "Chọn từ có phần phát âm khác: naked / crooked / baked / wretched", opts: ["naked", "crooked", "baked", "wretched"], ans: 2, exp: "'baked' đọc là /t/, các tính từ còn lại đọc là /ɪd/." },
+          { id: "t1q2", q: "___ hard he tried, he couldn't solve the final math problem.", opts: ["Despite", "No matter", "However", "Although"], ans: 2, exp: "Cấu trúc: However + adj/adv + S + V (dù... thế nào)." },
+          { id: "t1q3", q: "If I had listened to your advice yesterday, I ___ in this mess right now.", opts: ["wouldn't be", "wouldn't have been", "won't be", "hadn't been"], ans: 0, exp: "Câu điều kiện hỗn hợp loại 3–2 (quá khứ → hiện tại)." },
+          { id: "t1q4", q: "They had to ___ the outdoor concert because of the sudden thunderstorm.", opts: ["call off", "put off", "turn off", "take off"], ans: 0, exp: "'call off' = hủy bỏ hoàn toàn." },
+          { id: "t1q5", q: "It's high time the government ___ stricter measures to curb plastic waste.", opts: ["takes", "took", "has taken", "will take"], ans: 1, exp: "Cấu trúc: It's high time + S + V2/ed." }
+        ]
+      },
       {
         id: "test_17_12_2026",
         title: "test 17/12/2026",
         duration: "60 phút",
         questions: [
-          // PART I: PRONUNCIATION & STRESS (1-6)
           { id: "d1712_q1", q: "[Part I - Phát âm] Chọn từ có phần gạch chân phát âm khác: naked / crooked / baked / wretched", opts: ["naked", "crooked", "baked", "wretched"], ans: 2, exp: "baked đọc là /t/, các từ còn lại đọc là /ɪd/." },
           { id: "d1712_q2", q: "[Part I - Phát âm] Chọn từ có phần gạch chân phát âm khác: chaos / chorus / charity / chemist", opts: ["chaos", "chorus", "charity", "chemist"], ans: 2, exp: "charity đọc là /tʃ/, các từ còn lại đọc là /k/." },
           { id: "d1712_q3", q: "[Part I - Phát âm] Chọn từ có phần gạch chân phát âm khác: southern / doubt / trouble / courage", opts: ["southern", "doubt", "trouble", "courage"], ans: 1, exp: "doubt đọc là /aʊ/ với b câm, các từ còn lại đọc là /ʌ/." },
           { id: "d1712_q4", q: "[Part I - Trọng âm] Chọn từ có trọng âm khác:", opts: ["committee", "refugee", "employee", "absentee"], ans: 0, exp: "committee nhấn âm 2, các từ còn lại nhấn âm 3." },
           { id: "d1712_q5", q: "[Part I - Trọng âm] Chọn từ có trọng âm khác:", opts: ["photograph", "politics", "recommend", "industry"], ans: 2, exp: "recommend nhấn âm 3, các từ còn lại nhấn âm 1." },
           { id: "d1712_q6", q: "[Part I - Trọng âm] Chọn từ có trọng âm khác:", opts: ["guarantee", "picturesque", "documentary", "comfortable"], ans: 3, exp: "comfortable nhấn âm 1, các từ còn lại nhấn âm 3." },
-
-          // PART II: MULTIPLE CHOICE (7-16)
           { id: "d1712_q7", q: "By the time the rescue team arrived, the climbers ________ in the freezing cave for nearly 48 hours.", opts: ["stayed", "have stayed", "had been staying", "were staying"], ans: 2, exp: "Quá khứ hoàn thành tiếp diễn nhấn mạnh hành động kéo dài liên tục trước mốc quá khứ 'arrived'." },
           { id: "d1712_q8", q: "________ hard he tried, he couldn’t solve the final math problem.", opts: ["Despite", "No matter", "However", "Although"], ans: 2, exp: "Cấu trúc: However + adj/adv + S + V (dù ... thế nào đi nữa)." },
           { id: "d1712_q9", q: "The ancient vase, ________ the museum paid a fortune, turned out to be a clever fake.", opts: ["which", "that", "for which", "to which"], ans: 2, exp: "Cụm 'pay a fortune for something' -> giới từ + đại từ quan hệ 'for which'." },
@@ -331,8 +228,6 @@
           { id: "d1712_q14", q: "It’s high time the government ________ stricter measures to curb plastic waste.", opts: ["takes", "took", "has taken", "will take"], ans: 1, exp: "Cấu trúc It’s high time + S + V2/ed (đã đến lúc ai đó phải làm gì)." },
           { id: "d1712_q15", q: "They had to ________ the outdoor concert because of the sudden thunderstorm.", opts: ["call off", "put off", "turn off", "take off"], ans: 0, exp: "call off: hủy bỏ (buổi hòa nhạc/sự kiện)." },
           { id: "d1712_q16", q: "She is totally obsessed ________ becoming the youngest CEO in the company's history.", opts: ["with", "by", "for", "in"], ans: 0, exp: "be obsessed with + N/V-ing: bị ám ảnh bởi điều gì." },
-
-          // PART III: ERROR IDENTIFICATION (17-24)
           { id: "d1712_q17", q: "[Tìm lỗi sai] Not until (A) the train had left (B) the station he realized (C) he had left his wallet at home (D).", opts: ["Not until", "had left", "he realized", "at home"], ans: 2, exp: "Sửa thành 'did he realize' (đảo ngữ mệnh đề chính với Not until)." },
           { id: "d1712_q18", q: "[Tìm lỗi sai] Hardly (A) did she finish (B) her presentation when (C) the audience started clapping (D).", opts: ["Hardly", "did she finish", "when", "clapping"], ans: 1, exp: "Sửa thành 'had she finished' (cấu trúc Hardly + had + S + V3 + when + S + V2)." },
           { id: "d1712_q19", q: "[Tìm lỗi sai] The man sitting (A) next to me whom (B) I spoke to (C) are (D) a famous architect.", opts: ["sitting", "whom", "to", "are"], ans: 3, exp: "Sửa thành 'is' (chủ ngữ chính là số ít 'The man')." },
@@ -341,8 +236,6 @@
           { id: "d1712_q22", q: "[Tìm lỗi sai] It is essential (A) that every student submits (B) the assignment by (C) Friday at the latest (D).", opts: ["It is essential", "submits", "by", "at the latest"], ans: 1, exp: "Sửa thành 'submit' (thể giả định: It is essential that S + (should) + V nguyên mẫu)." },
           { id: "d1712_q23", q: "[Tìm lỗi sai] Scarcely (A) had I fallen (B) asleep than (C) my phone began ringing (D) loudly.", opts: ["Scarcely", "fallen", "than", "ringing"], ans: 2, exp: "Sửa thành 'when' (Scarcely... when; còn No sooner... than)." },
           { id: "d1712_q24", q: "[Tìm lỗi sai] The bridge which (A) collapsing (B) during the storm last night (C) is (D) over a century old.", opts: ["which", "collapsing", "last night", "is"], ans: 1, exp: "Sửa thành 'collapsed' (mệnh đề quan hệ cần động từ chính chia thì quá khứ đơn)." },
-
-          // PART IV: GAP-FILLING (25-34)
           { id: "d1712_q25", q: "[Điền từ] Suppose you ________ (be) in my shoes, what would you do?", opts: ["are", "were", "have been", "will be"], ans: 1, exp: "Suppose tương đương If loại 2 -> dùng 'were'." },
           { id: "d1712_q26", q: "[Điền từ] I would rather you ________ (not/tell) anyone about our plan until it's official.", opts: ["don't tell", "didn't tell", "won't tell", "not tell"], ans: 1, exp: "Cấu trúc would rather + S + V2/ed (mong muốn ở hiện tại/tương lai)." },
           { id: "d1712_q27", q: "[Điền từ] The thief is believed ________ (escape) through the back window last night.", opts: ["to escape", "escaping", "to have escaped", "escaped"], ans: 2, exp: "Bị động tường thuật chỉ hành động xảy ra trước (last night): to have + V3." },
@@ -353,15 +246,11 @@
           { id: "d1712_q32", q: "[Điền từ] The book ________ (write) by a local historian is now a bestseller.", opts: ["writing", "written", "wrote", "to write"], ans: 1, exp: "Rút gọn mệnh đề quan hệ bị động dùng V3/ed." },
           { id: "d1712_q33", q: "[Điền từ] If she ________ (not/be) so stubborn, she would have apologized days ago.", opts: ["isn't", "weren't", "hasn't been", "won't be"], ans: 1, exp: "Điều kiện hỗn hợp (2–3): bản chất cố hữu ở hiện tại dẫn đến việc đã qua." },
           { id: "d1712_q34", q: "[Điền từ] Please comply ________ all safety regulations while inside the laboratory.", opts: ["to", "on", "with", "for"], ans: 2, exp: "comply with: tuân thủ." },
-
-          // PART V: CLOZE TEST (35-39)
           { id: "d1712_q35", q: "[Cloze Test] '...empathy (35) ________ defines human judgment.'", opts: ["what", "that", "whose", "where"], ans: 1, exp: "Đại từ quan hệ 'that' thay cho danh từ 'nuanced empathy'." },
           { id: "d1712_q36", q: "[Cloze Test] 'Students (36) ________ to rely solely on automated tools...'", opts: ["encouraging", "who encouraged", "encouraged", "encourage"], ans: 2, exp: "Rút gọn mệnh đề quan hệ bị động 'who are encouraged' -> 'encouraged'." },
           { id: "d1712_q37", q: "[Cloze Test] '...shift away (37) ________ rote memorization...'", opts: ["from", "to", "with", "against"], ans: 0, exp: "Cụm từ cố định: shift away from (chuyển hướng rời khỏi)." },
           { id: "d1712_q38", q: "[Cloze Test] '(38) ________ technology will undoubtedly reshape the job market...'", opts: ["Despite", "Because of", "Whereas", "Even though"], ans: 3, exp: "Theo sau là một mệnh đề hoàn chỉnh -> dùng 'Even though'." },
           { id: "d1712_q39", q: "[Cloze Test] '...individuals equipped (39) ________ adaptability and creativity...'", opts: ["by", "with", "for", "of"], ans: 1, exp: "be equipped with: được trang bị với." },
-
-          // PART VI: READING COMPREHENSION (40-49)
           { id: "d1712_q40", q: "[Reading 1 - Multitasking] According to cognitive scientists, what actually happens when people think they are multitasking?", opts: ["Their brains become twice as efficient.", "Their brains rapidly switch back and forth between tasks.", "They finish their work 40% faster than usual.", "They completely stop paying attention to social media."], ans: 1, exp: "Dẫn chứng: 'forcing the brain to rapidly jump back and forth between activities'." },
           { id: "d1712_q41", q: "[Reading 1 - Multitasking] Which of the following is NOT mentioned as a negative effect of 'task-switching'?", opts: ["It drains mental energy.", "It causes more errors.", "It makes work take longer.", "It permanently damages memory."], ans: 3, exp: "Bài không hề nhắc đến việc làm hỏng trí nhớ vĩnh viễn." },
           { id: "d1712_q42", q: "[Reading 1 - Multitasking] The word 'genuinely' in the passage is closest in meaning to ________.", opts: ["truly", "slowly", "accidentally", "rarely"], ans: 0, exp: "genuinely = truly (thực sự)." },
@@ -372,8 +261,6 @@
           { id: "d1712_q47", q: "[Reading 2 - Paradox of Choice] Which of the following best describes a 'satisficer'?", opts: ["Someone who refuses to buy anything unless it is perfect.", "Someone who accepts an option that meets their basic standards.", "Someone who frequently regrets their past decisions.", "Someone who dislikes having any choices at all."], ans: 1, exp: "satisficers là người chọn phương án đáp ứng đủ tiêu chí cốt lõi." },
           { id: "d1712_q48", q: "[Reading 2 - Paradox of Choice] The word 'plummets' in paragraph 2 most likely means ________.", opts: ["drops sharply", "increases steadily", "remains unchanged", "disappears slowly"], ans: 0, exp: "plummets = giảm mạnh, tụt dốc." },
           { id: "d1712_q49", q: "[Reading 2 - Paradox of Choice] What does the author imply in the final sentence?", opts: ["People should always aim for perfection in every decision.", "Limiting your standards can lead to a happier life.", "Endless options are essential for personal freedom.", "Making quick decisions is usually a mistake."], ans: 1, exp: "Biết thế nào là 'đủ tốt' mang lại tự do và hạnh phúc thực sự." },
-
-          // PART VII: SENTENCE TRANSFORMATION (50-60)
           { id: "d1712_q50", q: "[Viết lại câu] People say that the treasure was hidden in this cave centuries ago. -> The treasure is...", opts: ["said to be hidden in this cave centuries ago.", "said to have been hidden in this cave centuries ago.", "said that was hidden in this cave centuries ago.", "saying to have been hidden in this cave centuries ago."], ans: 1, exp: "Bị động tường thuật với hành động trong quá khứ: is said to have been V3." },
           { id: "d1712_q51", q: "[Viết lại câu] We didn't miss the flight only because you drove us to the airport. -> But for...", opts: ["you drove us to the airport, we would have missed the flight.", "your driving us to the airport, we would miss the flight.", "your driving us to the airport, we would have missed the flight.", "your help, we missed the flight."], ans: 2, exp: "Cấu trúc But for + N/V-ing, S + would have + V3." },
           { id: "d1712_q52", q: "[Viết lại câu] Although the weather was bitterly cold, the explorers pressed on. -> Cold as...", opts: ["was the weather, the explorers pressed on.", "the weather was, the explorers pressed on.", "bitterly the weather was, the explorers pressed on.", "it was the weather, the explorers pressed on."], ans: 1, exp: "Đảo ngữ nhượng bộ: Adj + as + S + V." },
@@ -389,7 +276,6 @@
       }
     ];
 
-    // State
     let currentUser = null;
     let currentTab = "hw";
     let activeQuiz = null;
@@ -400,6 +286,8 @@
     let tabLeaveCount = 0;
     let tabLeaveTimes = [];
     let cachedSubmissions = [];
+    let sheetHomework = [];
+    let sheetTests = [];
 
     const $ = id => document.getElementById(id);
     const wrongKey = () => `piwii_wrong_${currentUser}`;
@@ -410,7 +298,19 @@
       if (el) el.textContent = arr.length;
     };
 
-    // Theme popover
+    async function loadQuizzesFromSheet() {
+      if (!SHEET_API_URL || SHEET_API_URL.includes("DÁN_LINK")) return;
+      try {
+        const res = await fetch(SHEET_API_URL + "?type=quizzes");
+        const data = await res.json();
+        sheetHomework = Array.isArray(data.hw) ? data.hw : [];
+        sheetTests = Array.isArray(data.test) ? data.test : [];
+        if ((currentTab === "hw" || currentTab === "test") && !activeQuiz) {
+          renderTab(currentTab);
+        }
+      } catch (e) {}
+    }
+
     const popover = $("themePopover");
     $("themeToggleBtn").onclick = (e) => {
       e.stopPropagation();
@@ -436,7 +336,6 @@
       $("modeToggleBtn").textContent = dark ? "☀️ Chế độ sáng" : "🌙 Chế độ tối";
     };
 
-    // Anti-cheat: bắt sự kiện học sinh thoát tab / chuyển ứng dụng khi đang làm bài
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && activeQuiz && !quizSubmitted && currentUser && ACCOUNTS[currentUser].role === "student") {
         tabLeaveCount++;
@@ -450,7 +349,6 @@
       }
     });
 
-    // Login / Logout
     $("loginBtn").onclick = () => {
       const u = $("username").value.trim().toLowerCase();
       const p = $("password").value;
@@ -487,6 +385,7 @@
         };
       });
       renderTab(acc.role === "teacher" ? "dashboard" : "hw");
+      loadQuizzesFromSheet();
     };
 
     $("logoutBtn").onclick = () => {
@@ -505,7 +404,9 @@
       if (tab === "dashboard") {
         loadTeacherDashboard();
       } else if (tab === "hw" || tab === "test") {
-        const list = tab === "hw" ? HOMEWORK_LIST : TEST_LIST;
+        const list = tab === "hw"
+          ? [...HOMEWORK_LIST, ...sheetHomework]
+          : [...TEST_LIST, ...sheetTests];
         area.innerHTML = `<div class="grid">${list.map(item => `
           <div class="card">
             <span class="badge">${item.duration} • ${item.questions.length} câu</span>
@@ -539,15 +440,10 @@
     async function loadTeacherDashboard() {
       const area = $("contentArea");
       area.innerHTML = `<div class="card"><p>Đang tải dữ liệu bài làm của học sinh...</p></div>`;
-
       if (!SHEET_API_URL || SHEET_API_URL.includes("DÁN_LINK")) {
-        area.innerHTML = `<div class="card">
-          <h3>⚠️ Chưa gắn link Google Sheets API</h3>
-          <p style="color:var(--muted);font-size:14px;">Bạn hãy mở file <code>index.html</code> trên GitHub và dán link Web app Apps Script vào dòng <code>SHEET_API_URL</code> để dữ liệu học sinh tự động đổ về đây nhé.</p>
-        </div>`;
+        area.innerHTML = `<div class="card"><h3>⚠️ Chưa gắn link Google Sheets API</h3><p style="color:var(--muted);font-size:14px;">Bạn hãy dán link Web app Apps Script vào dòng <code>SHEET_API_URL</code> trong file <code>index.html</code>.</p></div>`;
         return;
       }
-
       try {
         const res = await fetch(SHEET_API_URL);
         const rows = await res.json();
@@ -559,7 +455,10 @@
         let html = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
             <h2>Bảng theo dõi học sinh</h2>
-            <button class="btn btn-soft" onclick="loadTeacherDashboard()">🔄 Làm mới dữ liệu</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-soft" onclick="loadQuizzesFromSheet()">📥 Tải lại đề mới</button>
+              <button class="btn btn-soft" onclick="loadTeacherDashboard()">🔄 Làm mới dữ liệu</button>
+            </div>
           </div>
           <div class="stats-row">
             <div class="stat-box"><div class="stat-num">${totalSubs}</div><div class="stat-label">Tổng lượt nộp bài</div></div>
@@ -571,25 +470,14 @@
           html += `<div class="card"><p>Chưa có học sinh nào nộp bài.</p></div>`;
         } else {
           html += `<div class="table-wrap"><table>
-            <thead>
-              <tr>
-                <th>Học sinh</th>
-                <th>Bài làm</th>
-                <th>Điểm</th>
-                <th>Thoát tab</th>
-                <th>Thời gian</th>
-                <th>Chi tiết</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Học sinh</th><th>Bài làm</th><th>Điểm</th><th>Thoát tab</th><th>Thời gian</th><th>Chi tiết</th></tr></thead>
             <tbody>
               ${rows.map((r, i) => `
                 <tr>
                   <td><strong>${r.name}</strong><br/><span style="color:var(--muted);font-size:12px;">@${r.username} • ${r.time}</span></td>
                   <td>${r.quizTitle}</td>
                   <td><strong>${r.score}/${r.total}</strong></td>
-                  <td>${Number(r.tabLeaves) > 0
-                    ? `<span class="badge badge-danger">${r.tabLeaves} lần</span>`
-                    : `<span class="badge badge-success">0 lần</span>`}</td>
+                  <td>${Number(r.tabLeaves) > 0 ? `<span class="badge badge-danger">${r.tabLeaves} lần</span>` : `<span class="badge badge-success">0 lần</span>`}</td>
                   <td>${r.durationText || "-"}</td>
                   <td><button class="btn btn-soft" style="padding:6px 10px;font-size:12px;" onclick="openDetail(${i})">Xem câu sai</button></td>
                 </tr>`).join("")}
@@ -598,18 +486,14 @@
         }
         area.innerHTML = html;
       } catch (err) {
-        area.innerHTML = `<div class="card"><p style="color:var(--danger);">Không tải được dữ liệu. Hãy kiểm tra lại link Google Apps Script (nhớ chọn quyền truy cập là <strong>Bất kỳ ai / Anyone</strong>).</p></div>`;
+        area.innerHTML = `<div class="card"><p style="color:var(--danger);">Không tải được dữ liệu. Hãy kiểm tra lại link Google Apps Script (quyền truy cập là <strong>Bất kỳ ai / Anyone</strong>).</p></div>`;
       }
     }
 
     window.openDetail = (idx) => {
       const r = cachedSubmissions[idx];
       $("detailTitle").textContent = `${r.name} — ${r.quizTitle}`;
-      let body = `
-        <p style="margin-bottom:10px;font-size:14px;">
-          <strong>Điểm:</strong> ${r.score}/${r.total} &nbsp;|&nbsp;
-          <strong>Thoát tab:</strong> ${r.tabLeaves} lần ${r.leaveTimes && r.leaveTimes !== "Không" ? `(lúc ${r.leaveTimes})` : ""}
-        </p>`;
+      let body = `<p style="margin-bottom:10px;font-size:14px;"><strong>Điểm:</strong> ${r.score}/${r.total} &nbsp;|&nbsp; <strong>Thoát tab:</strong> ${r.tabLeaves} lần ${r.leaveTimes && r.leaveTimes !== "Không" ? `(lúc ${r.leaveTimes})` : ""}</p>`;
       if (!r.wrongDetails || !r.wrongDetails.length) {
         body += `<div class="explain" style="background:var(--success-soft);">🎉 Học sinh làm đúng toàn bộ, không sai câu nào!</div>`;
       } else {
@@ -630,7 +514,9 @@
     };
 
     window.startQuiz = (tab, id) => {
-      const list = tab === "hw" ? HOMEWORK_LIST : TEST_LIST;
+      const list = tab === "hw"
+        ? [...HOMEWORK_LIST, ...sheetHomework]
+        : [...TEST_LIST, ...sheetTests];
       startCustomQuiz(list.find(x => x.id === id));
     };
 
@@ -647,6 +533,14 @@
 
     function renderQuiz(submitted) {
       const area = $("contentArea");
+      const theoryHtml = activeQuiz.theory
+        ? `<div class="q-card" style="border-left:4px solid var(--primary);background:var(--surface-soft);">
+             <h3 style="margin-bottom:8px;font-size:16px;">📖 Phần 1: Lý thuyết</h3>
+             <div style="font-size:14px;line-height:1.65;white-space:pre-line;">${activeQuiz.theory}</div>
+           </div>
+           <h3 style="margin:18px 0 10px;font-size:16px;">✏️ Phần 2: Bài tập</h3>`
+        : "";
+
       let html = `
         <div class="quiz-topbar">
           <strong>${activeQuiz.title}</strong>
@@ -658,7 +552,9 @@
         </div>
         <div id="cheatBanner" class="cheat-banner ${tabLeaveCount > 0 ? "" : "hidden"}">
           ${tabLeaveCount > 0 ? `⚠️ Cảnh báo: Bạn đã thoát tab ${tabLeaveCount} lần. Giáo viên sẽ thấy thông tin này khi bạn nộp bài!` : ""}
-        </div>`;
+        </div>
+        ${theoryHtml}`;
+
       activeQuiz.questions.forEach((q, idx) => {
         const chosen = userAnswers[q.id];
         html += `<div class="q-card">
@@ -724,7 +620,6 @@
       }
       saveWrong(wrongs);
 
-      // Gửi kết quả lên Google Sheets nếu là học sinh
       const secs = Math.max(1, Math.round((Date.now() - quizStartTime) / 1000));
       const durationText = `${Math.floor(secs / 60)}p ${secs % 60}s`;
       if (ACCOUNTS[currentUser].role === "student" && SHEET_API_URL && !SHEET_API_URL.includes("DÁN_LINK")) {
